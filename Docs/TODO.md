@@ -39,7 +39,7 @@ Patterns and infrastructure that any real feature will immediately need.
 
 - [ ] **OpenTelemetry (Traces + Metrics)** — Add `OpenTelemetry.Extensions.Hosting` with OTLP exporter configured in both Api and Agent. Required for distributed tracing and production observability.
 
-- [ ] **Scalar / Swagger UI** — `Microsoft.AspNetCore.OpenApi` is referenced but only `MapOpenApi()` is called. Add Scalar or Swashbuckle so developers can explore the API immediately on first run.
+- [x] **Scalar / Swagger UI** — `Microsoft.AspNetCore.OpenApi` is referenced but only `MapOpenApi()` is called. Add Scalar or Swashbuckle so developers can explore the API immediately on first run.
 
 - [ ] **Rate Limiting (Can Have)** — Add distributed rate limiting backed by Redis (e.g. via `RedisRateLimiting` or a custom `RateLimiterPolicy` with `StackExchange.Redis`). Redis keeps limits consistent across multiple instances, unlike the in-memory `Microsoft.AspNetCore.RateLimiting` middleware. Removing it later is trivial; adding it after launch is not.
 
