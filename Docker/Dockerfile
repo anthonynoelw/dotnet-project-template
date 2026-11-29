@@ -11,6 +11,7 @@ WORKDIR /Src
 COPY ["*.slnx", "."]
 COPY ["Src/", "Src/"]
 COPY ["Tests/", "Tests/"]
+COPY ["*.props", "stylecop.json", ".editorconfig", "./"]
 
 # Restore dependencies
 ARG PROJECT_NAME
@@ -24,11 +25,16 @@ RUN dotnet build "${PROJECT_PATH}/${PROJECT_NAME}.csproj" -c Release -o /app/bui
 FROM build AS publish
 ARG PROJECT_NAME
 ARG PROJECT_PATH
-RUN dotnet publish "${PROJECT_PATH}/${PROJECT_NAME}.csproj" -c Release -o /app/publish /p:UseAppHost=false --no-build
+RUN dotnet publish "${PROJECT_PATH}/${PROJECT_NAME}.csproj" -c Release -o /app/publish /p:UseAppHost=false --no-restore
 
 # Runtime stage
 FROM mcr.microsoft.com/dotnet/aspnet:${DOTNET_VERSION} AS final
 WORKDIR /app
+
+# curl is needed by the HEALTHCHECK below
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
 
 # Create non-root user
 RUN groupadd -r dotnetapp && useradd -r -g dotnetapp dotnetapp
@@ -51,4 +57,5 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
 
 # Run the application
 ARG PROJECT_NAME
-ENTRYPOINT ["dotnet", "${PROJECT_NAME}.dll"]
+ENV APP_DLL=${PROJECT_NAME}.dll
+ENTRYPOINT ["sh", "-c", "exec dotnet \"$APP_DLL\""]

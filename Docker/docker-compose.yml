@@ -1,13 +1,11 @@
-version: '3.8'
-
 services:
   api:
     build:
       context: ..
       dockerfile: Docker/Dockerfile
       args:
-        PROJECT_NAME: YourProject
-        PROJECT_PATH: Src/YourProject
+        PROJECT_NAME: Api
+        PROJECT_PATH: Src/Api
         DOTNET_VERSION: "10.0"
     container_name: yourproject-api
     ports:
@@ -15,10 +13,6 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://+:8080
-    volumes:
-      - ..:/app:cached
-    # Uncomment to enable hot reload during development
-    # command: dotnet watch run --project Src/YourProject/YourProject.csproj
 
   # Example: Build a different project (e.g., background worker)
   # worker:
