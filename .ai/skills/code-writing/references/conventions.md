@@ -686,7 +686,7 @@ YourSolution/
 │   ├── YourApp.UnitTests/            # Pure unit tests, no I/O
 │   ├── YourApp.IntegrationTests/     # Tests that hit real DB or external services
 │   └── YourApp.ArchitectureTests/    # NetArchTest rules (enforce layer boundaries)
-├── .claude/
+├── .ai/
 │   └── skills/
 ├── YourSolution.sln
 └── Directory.Build.props             # Shared MSBuild properties (Nullable, TreatWarningsAsErrors, etc.)

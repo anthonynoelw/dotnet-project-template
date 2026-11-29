@@ -39,11 +39,11 @@ Patterns and infrastructure that any real feature will immediately need.
 
 - [ ] **OpenTelemetry (Traces + Metrics)** — Add `OpenTelemetry.Extensions.Hosting` with OTLP exporter configured in both Api and Agent. Required for distributed tracing and production observability.
 
-- [ ] **Scalar / Swagger UI** — `Microsoft.AspNetCore.OpenApi` is referenced but only `MapOpenApi()` is called. Add Scalar or Swashbuckle so developers can explore the API immediately on first run.
+- [x] **Scalar / Swagger UI** — `Microsoft.AspNetCore.OpenApi` is referenced but only `MapOpenApi()` is called. Add Scalar or Swashbuckle so developers can explore the API immediately on first run.
 
 - [ ] **Rate Limiting (Can Have)** — Add distributed rate limiting backed by Redis (e.g. via `RedisRateLimiting` or a custom `RateLimiterPolicy` with `StackExchange.Redis`). Redis keeps limits consistent across multiple instances, unlike the in-memory `Microsoft.AspNetCore.RateLimiting` middleware. Removing it later is trivial; adding it after launch is not.
 
-- [ ] **`Directory.Build.props` for Shared MSBuild Settings** — Centralise `<Nullable>`, `<ImplicitUsings>`, `<TreatWarningsAsErrors>`, and StyleCop references here. Currently every `.csproj` repeats these properties.
+- [x] **`Directory.Build.props` for Shared MSBuild Settings** — Centralise `<Nullable>`, `<ImplicitUsings>`, `<TreatWarningsAsErrors>`, and StyleCop references here. Currently every `.csproj` repeats these properties.
 
 ---
 
@@ -55,8 +55,6 @@ Patterns and infrastructure that any real feature will immediately need.
 
 - [ ] **Idempotency Middleware** — An `Idempotency-Key` header middleware is a common requirement for payment and order APIs. Easy to include as an opt-in middleware; hard to add after the API is in production.
   
-- [ ] **Rate Limiting** — Add redis rate limiting.
-
 - [ ] **Outbox Pattern Stub** — If the Agent/Worker project is for event processing, add an outbox table and a hosted service that polls it. Prevents message loss on process restart.
 
 - [ ] **`docker-compose.override.yml`** — Add a local-development override with hot-reload volumes, debug ports, and a local database container. Keeps the base `docker-compose.yml` clean for production.
