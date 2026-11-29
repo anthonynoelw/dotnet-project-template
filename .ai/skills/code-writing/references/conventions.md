@@ -686,7 +686,7 @@ YourSolution/
 │   ├── YourApp.UnitTests/            # Pure unit tests, no I/O
 │   ├── YourApp.IntegrationTests/     # Tests that hit real DB or external services
 │   └── YourApp.ArchitectureTests/    # NetArchTest rules (enforce layer boundaries)
-├── .claude/
+├── .ai/
 │   └── skills/
 ├── YourSolution.sln
 └── Directory.Build.props             # Shared MSBuild properties (Nullable, TreatWarningsAsErrors, etc.)
@@ -715,7 +715,7 @@ Wire in `ServiceExtensions`:
 // Src/Api/Extensions/ServiceExtensions.cs
 builder.Services
     .AddOptions<ApiSettings>()
-    .BindConfiguration(WellKnown.ConfigSections.Api)
+    .BindConfiguration(WellKnown.ConfigSections.API)
     .ValidateDataAnnotations()
     .ValidateOnStart();
 ```
@@ -726,8 +726,8 @@ builder.Services
 // Src/Domain/WellKnown.cs
 public static class ConfigSections
 {
-    public const string Api = "Api";
-    public const string Agent = "Agent";
+    public const string API = "Api";
+    public const string AGENT = "Agent";
 }
 ```
 
