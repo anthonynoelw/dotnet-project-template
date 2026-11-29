@@ -10,10 +10,23 @@ public static class WellKnown
     public static class ConfigSections
     {
         /// <summary>The "Api" configuration section (Api project settings).</summary>
-        public const string Api = "Api";
+        public const string API = "Api";
 
         /// <summary>The "Agent" configuration section (Agent project settings).</summary>
-        public const string Agent = "Agent";
+        public const string AGENT = "Agent";
+    }
+
+    /// <summary>
+    /// Connection string keys used to retrieve values from the configuration.
+    /// Reference these when calling <c>configuration.GetConnectionString(ConnectionStringKeys.X)</c>.
+    /// </summary>
+    public static class ConnectionStringKeys
+    {
+        /// <summary>The default database connection string (PostgreSQL).</summary>
+        public const string DEFAULT = "DefaultConnection";
+
+        /// <summary>The Redis connection string for caching and distributed state.</summary>
+        public const string REDIS = "Redis";
     }
 
     /// <summary>
@@ -21,12 +34,21 @@ public static class WellKnown
     /// Attach these when registering infrastructure checks:
     /// <code>
     /// builder.Services.AddHealthChecks()
-    ///     .AddDbContextCheck&lt;AppDbContext&gt;(tags: [HealthCheckTags.Ready]);
+    ///     .AddDbContextCheck&lt;AppDbContext&gt;(tags: [HealthCheckTags.READY]);
     /// </code>
     /// </summary>
     public static class HealthCheckTags
     {
         /// <summary>Marks a check as a readiness dependency. Runs under <c>GET /health/ready</c>.</summary>
-        public const string Ready = "ready";
+        public const string READY = "ready";
+    }
+
+    /// <summary>
+    /// Authentication scheme names. Use these when registering and referencing authentication handlers.
+    /// </summary>
+    public static class AuthenticationSchemes
+    {
+        /// <summary>Bearer token authentication scheme for static pre-shared token validation.</summary>
+        public const string BEARER = "Bearer";
     }
 }

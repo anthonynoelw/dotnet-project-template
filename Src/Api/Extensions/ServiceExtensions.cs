@@ -50,7 +50,7 @@ internal static class ServiceExtensions
 
         builder.Services
             .AddOptions<ApiSettings>()
-            .BindConfiguration(WellKnown.ConfigSections.Api)
+            .BindConfiguration(WellKnown.ConfigSections.API)
             .ValidateDataAnnotations()
             .ValidateOnStart();
 
